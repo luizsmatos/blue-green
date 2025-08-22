@@ -117,8 +117,3 @@ Usuários → Frontend (sempre ativo) → Load Balancer → API Blue (v1.0) ⭕
 ## � Demo Interativa
 
 Execute `./demo-complete.sh` para uma demonstração automatizada completa!
-
----
-
-**Este é o cenário mais realístico possível**: frontend sempre no ar, APIs fazendo deploy independente - exatamente como funciona na vida real! 🚀
-# blue-green
