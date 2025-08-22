@@ -1,0 +1,30 @@
+# Green Environment - API v2.0
+services:
+  api-green:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: api-green
+    environment:
+      - VERSION=2.0
+      - COLOR=green
+      - PORT=3001
+    labels:
+      - "traefik.enable=false"
+      - "traefik.http.routers.api-green.rule=Host(`localhost`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.api-green.entrypoints=api"
+      - "traefik.http.services.api-green.loadbalancer.server.port=3001"
+      - "traefik.http.routers.api-green.priority=10"
+    networks:
+      - blue-green-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O-", "http://localhost:3001/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+networks:
+  blue-green-net:
+    external: true

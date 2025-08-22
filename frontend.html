@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce - Frontend Único</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🛒 E-Commerce Platform</h1>
+                <div class="version-badge" id="api-version">
+                    <span>Conectando...</span>
+                </div>
+            </div>
+            <div class="timestamp" id="timestamp"></div>
+        </header>
+
+        <!-- Alert para mudanças de API -->
+        <div class="alert" id="version-alert" style="display: none;">
+            <strong>🔄 Nova versão da API detectada!</strong>
+            <span id="version-message"></span>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <section class="stats-grid" id="stats-section">
+            <div class="stat-card">
+                <h3>👥 Usuários Online</h3>
+                <div class="stat-value" id="users-online">...</div>
+            </div>
+            <div class="stat-card">
+                <h3>💰 Vendas Hoje</h3>
+                <div class="stat-value" id="sales-today">...</div>
+            </div>
+            <div class="stat-card">
+                <h3>📦 Pedidos</h3>
+                <div class="stat-value" id="orders-today">...</div>
+            </div>
+            <div class="stat-card">
+                <h3>📈 Conversão</h3>
+                <div class="stat-value" id="conversion-rate">...</div>
+            </div>
+            <div class="stat-card">
+                <h3>⚡ Tempo Resposta</h3>
+                <div class="stat-value" id="response-time">...</div>
+            </div>
+            <div class="stat-card">
+                <h3>🔥 Uptime</h3>
+                <div class="stat-value" id="uptime">...</div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products-section">
+            <h2>🛍️ Produtos em Destaque</h2>
+            <div class="products-grid" id="products-grid">
+                <!-- Produtos serão carregados aqui -->
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2>🚀 Funcionalidades Disponíveis</h2>
+            <div class="features-list" id="features-list">
+                <!-- Features serão carregadas aqui -->
+            </div>
+        </section>
+
+        <!-- Checkout Test -->
+        <section class="checkout-section">
+            <h2>💳 Teste de Checkout</h2>
+            <button class="checkout-btn" onclick="testCheckout()">
+                Testar Checkout
+            </button>
+            <div class="checkout-result" id="checkout-result"></div>
+        </section>
+
+        <!-- Connection Status -->
+        <div class="connection-status" id="connection-status">
+            <div class="status-indicator" id="status-indicator"></div>
+            <span id="status-text">Verificando conexão...</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
